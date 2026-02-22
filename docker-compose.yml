@@ -1,0 +1,22 @@
+services:
+  php:
+    build: .
+    container_name: ${PROJECT_NAME}-php
+    env_file:
+      - .env
+    volumes:
+      - ./app:/var/www/html:cached
+      - ./php.ini:/usr/local/etc/php/php.ini
+    expose:
+      - "80"
+    restart: always
+    environment:
+      VIRTUAL_HOST: ${VIRTUAL_HOST}
+      LETSENCRYPT_HOST: ${LETSENCRYPT_HOST}
+      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
+    networks:
+      - ticketz-docker-acme_nginx-proxy
+
+networks:
+  ticketz-docker-acme_nginx-proxy:
+    external: true
